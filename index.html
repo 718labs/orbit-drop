@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Orbit Drop — Slingshot Satellites</title>
+<meta name="description" content="Tap to drop satellites, slingshot them around the planet, chain near-misses. 60-second runs, daily planet.">
+<meta name="theme-color" content="#0F172A">
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="./src/styles/tokens.css?v=20261224-od00001">
+<link rel="stylesheet" href="./src/styles/app.css?v=20261224-od00001">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>🛰️ Orbit Drop</h1>
+    <p class="tag">Drop satellites. Slingshot the planet. Don't crash.</p>
+  </header>
+
+  <section class="howto" aria-label="How it works">
+    <strong>How it works:</strong> your satellite slides back and forth up top.
+    <strong>Tap anywhere (or press Space) to drop it.</strong> Gravity bends its path around the planet.
+    Skim close for <em>near-miss combos</em>, fly through the gold gate for bonus,
+    complete an orbit or escape to score. <strong>Crash into the planet and the run ends.</strong>
+    You have 60 seconds — drop as many as you can.
+  </section>
+
+  <div class="hud" role="status" aria-live="polite">
+    <div><span class="hud-label">Score</span><strong id="score">0</strong></div>
+    <div><span class="hud-label">Time</span><strong id="time">60</strong></div>
+    <div><span class="hud-label">Combo</span><strong id="combo">×1</strong></div>
+    <div><span class="hud-label">Best</span><strong id="best">0</strong></div>
+  </div>
+
+  <div class="stage">
+    <canvas id="game" width="640" height="640" aria-label="Orbit Drop game canvas. Tap to drop a satellite."></canvas>
+    <div id="overlay" class="overlay">
+      <div class="overlay-card">
+        <h2 id="overlay-title">Ready for launch?</h2>
+        <ol id="overlay-steps">
+          <li>👆 <strong>Tap</strong> to drop the satellite sliding up top.</li>
+          <li>🌍 Gravity slingshots it around the planet.</li>
+          <li>🔥 Skim close = near-miss combo. Crash = run over.</li>
+        </ol>
+        <p id="overlay-result" hidden></p>
+        <button id="start-btn" type="button">▶ Start 60-second run</button>
+        <button id="daily-btn" type="button" class="ghost-btn">📅 Daily planet</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="drop-btn" type="button">⬇ DROP</button>
+    <button id="sound-btn" type="button" aria-pressed="true">🔊 Sound</button>
+    <button id="theme-btn" type="button">🎨 Theme</button>
+  </div>
+  <p id="msg" class="msg" aria-live="polite"></p>
+  <p class="stats" id="stats"></p>
+
+  <section class="panel">
+    <h2>Scoring</h2>
+    <ul>
+      <li><strong>Escape / full orbit:</strong> 100 pts (orbit adds another 100)</li>
+      <li><strong>Near-miss</strong> (skim the atmosphere): 50 × combo — chain them without a plain escape to grow the multiplier</li>
+      <li><strong>Gold gate:</strong> 75 pts</li>
+      <li><strong>Crash:</strong> run ends immediately, whatever the clock says</li>
+    </ul>
+    <h2>Install on your phone</h2>
+    <p>Android: tap <em>Install app</em> when prompted, or browser menu → Install.
+    iPhone/iPad: Safari Share → Add to Home Screen. Desktop Chrome/Edge: install icon in the address bar.
+    Full-screen, offline, stats stay on your device. No account, no server.</p>
+  </section>
+</main>
+<script type="module" src="./src/app.js?v=20261224-od00001"></script>
+<script src="./src/pwa.js?v=20261224-od00001"></script>
+</body>
+</html>
